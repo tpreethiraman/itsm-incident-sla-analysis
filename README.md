@@ -85,11 +85,7 @@ Three pages: **Executive Overview**, **Team Performance**, and **Root Cause & De
 - **Power BI:** data modeling with a date table, DAX (time intelligence, `CALCULATE`, `DIVIDE`, `SWITCH`), KPI cards, conditional formatting, slicers
 - **Business analysis:** translating ITSM operations (SLAs, priorities, reopen rates, CSAT) into clear recommendations
 
-## How to run it
 
-1. Clone this repo.
-2. In SQL Server, run the scripts in `sql/` in order (update the file path in `02_load_data.sql`).
-3. Open Power BI Desktop and follow `powerbi/BUILD_GUIDE.md`.
 
 ---
 
