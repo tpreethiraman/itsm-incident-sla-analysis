@@ -71,11 +71,28 @@ All steps are in [`sql/cleaning_and_analysis.sql`](sql/cleaning_and_analysis.sql
 ## Power BI
 
 - **Data model:** `incidents_clean` fact table connected to a DAX **Date** table (marked as the date table) in a one-to-many relationship.
-- **DAX measures:** Total Incidents, SLA Met %, Reassigned %, Median Resolution Hours, and a `Bar Color` measure that highlights the 3+ reassignment bar with conditional formatting.
+- **DAX measures:** Total Incidents, SLA Met %, Reassigned %, Median Resolution Hours, and three color measures (`Bar Color`, `Priority Bar Color`, `Team Bar Color`) that highlight the problem bars with conditional formatting.
 - **Checks:** every measure was compared with the same calculation in SQL before building visuals.
-- **Interactivity:** priority buttons filter the whole page.
+- **Interactivity:** priority buttons filter each page; Top N filters show the busiest teams and categories.
+- **Design:** every chart title states the finding, not just the metric.
 
 The report file is [`powerbi/itsm.pbix`](powerbi/itsm.pbix).
+
+### Dashboard pages
+
+| Page | What it answers |
+| --- | --- |
+| 1. SLA & Reassignments | How does SLA performance drop as tickets are reassigned? |
+| 2. SLA by Priority & Team | Which priorities and which of the 10 busiest teams miss SLA most? |
+| 3. Service Desk Overview | When do incidents come in, through which channels, and in which categories? |
+
+**Page 2: SLA by Priority & Team**
+
+![SLA by priority and team](images/dashboard-page2.png)
+
+**Page 3: Service Desk Overview**
+
+![Service desk overview](images/dashboard-page3.png)
 
 ---
 
@@ -117,7 +134,23 @@ The drop remains even when comparing like with like, which makes the finding str
 | 1 - Critical | 270 | 0–3.6% |
 | 2 - High | 408 | 0–0.8% |
 
-Even with zero reassignments, very few Critical or High incidents met SLA. Possible reasons include very tight targets, priorities raised after the SLA clock started, or how SLA was recorded. **This needs to be confirmed with the service desk before drawing conclusions.** These groups are also small, so their percentages are less reliable.
+Overall, only **1.9%** of Critical and **0.5%** of High incidents met SLA, compared with 64.5% for Moderate and 84.1% for Low. Even with zero reassignments, very few Critical or High incidents met SLA. Possible reasons include very tight targets, priorities raised after the SLA clock started, or how SLA was recorded. **This needs to be confirmed with the service desk before drawing conclusions.** These groups are also small, so their percentages are less reliable.
+
+### 4. Team performance varies widely
+
+Among the 10 busiest assignment groups, SLA met ranges from **89.1%** (Group 64) down to **41.6%** (Group 20). Groups 25 and 20 meet SLA less than half the time. 2,157 incidents had no assignment group and were left out of this comparison.
+
+### 5. Almost everything comes in by phone
+
+| Channel | Incidents |
+| --- | ---: |
+| Phone | 24,688 (99.1%) |
+| Self service | 158 (0.6%) |
+| Email | 59 |
+| IVR | 9 |
+| Direct opening | 4 |
+
+Four categories (42, 26, 53 and 46) make up **48%** of all incidents. 98% of incidents were opened between March and May 2016, so the months after that hold only a small tail of the data.
 
 ---
 
@@ -126,6 +159,8 @@ Even with zero reassignments, very few Critical or High incidents met SLA. Possi
 1. **Improve first-time routing.** Review categories and assignment rules for the incidents most often reassigned, so tickets reach the right team the first time.
 2. **Track reassignment as a KPI.** Add "reassignment rate" to service desk reporting alongside SLA met %.
 3. **Investigate Critical and High SLA targets** with the service desk to find out whether the targets, the priority process or the data is the problem.
+4. **Support the lowest-performing teams.** Review workload, routing and knowledge articles for Groups 25 and 20.
+5. **Grow self service.** Write self-service articles for the top 4 categories to reduce phone volume.
 
 ---
 
@@ -148,7 +183,9 @@ itsm-incident-sla-analysis/
 ├── powerbi/
 │   └── itsm.pbix
 └── images/
-    └── dashboard-page1.png
+    ├── dashboard-page1.png
+    ├── dashboard-page2.png
+    └── dashboard-page3.png
 ```
 
 ---
